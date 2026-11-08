@@ -1,0 +1,86 @@
+{
+  "id": "01-getting-started--05c-payment",
+  "group": "01-getting-started",
+  "file": "05c-payment",
+  "devices": {
+    "monitor": {
+      "size": "1920 × 1080",
+      "label": "Monitor",
+      "pictures": [
+        {
+          "out": "01-getting-started/05c-payment--monitor-1.png",
+          "screen": 1,
+          "of": 2,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "out": "01-getting-started/05c-payment--monitor-2.png",
+          "screen": 2,
+          "of": 2,
+          "marks": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    "laptop": {
+      "size": "1366 × 768",
+      "label": "Laptop",
+      "pictures": [
+        {
+          "out": "01-getting-started/05c-payment--laptop-1.png",
+          "screen": 1,
+          "of": 3,
+          "marks": [
+            1,
+            2
+          ]
+        },
+        {
+          "out": "01-getting-started/05c-payment--laptop-2.png",
+          "screen": 2,
+          "of": 3,
+          "marks": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "out": "01-getting-started/05c-payment--laptop-3.png",
+          "screen": 3,
+          "of": 3,
+          "marks": [
+            6
+          ]
+        }
+      ]
+    },
+    "phone": {
+      "size": "390 × 844",
+      "label": "Cellphone",
+      "screens": 3,
+      "pictures": [
+        {
+          "out": "01-getting-started/05c-payment--phone-1.png",
+          "phones": 3,
+          "printWidth": 6,
+          "marks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

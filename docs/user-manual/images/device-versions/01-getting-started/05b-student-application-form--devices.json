@@ -1,0 +1,76 @@
+{
+  "id": "01-getting-started--05b-student-application-form",
+  "group": "01-getting-started",
+  "file": "05b-student-application-form",
+  "devices": {
+    "monitor": {
+      "size": "1920 × 1080",
+      "label": "Monitor",
+      "pictures": [
+        {
+          "out": "01-getting-started/05b-student-application-form--monitor-1.png",
+          "screen": 1,
+          "of": 2,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "out": "01-getting-started/05b-student-application-form--monitor-2.png",
+          "screen": 2,
+          "of": 2,
+          "marks": [
+            5
+          ]
+        }
+      ]
+    },
+    "laptop": {
+      "size": "1366 × 768",
+      "label": "Laptop",
+      "pictures": [
+        {
+          "out": "01-getting-started/05b-student-application-form--laptop-1.png",
+          "screen": 1,
+          "of": 2,
+          "marks": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "out": "01-getting-started/05b-student-application-form--laptop-2.png",
+          "screen": 2,
+          "of": 2,
+          "marks": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "phone": {
+      "size": "390 × 844",
+      "label": "Cellphone",
+      "screens": 3,
+      "pictures": [
+        {
+          "out": "01-getting-started/05b-student-application-form--phone-1.png",
+          "phones": 3,
+          "printWidth": 6,
+          "marks": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

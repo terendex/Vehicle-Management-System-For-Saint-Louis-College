@@ -72,6 +72,29 @@ node index.mjs ../../images                   # rewrite images/README.md
 `index.mjs` and `build_help_assets.py` read every figure, so run them after the
 last compose rather than after each one.
 
+## Device versions of the vehicle owner's screens
+
+The owner's screens (sign-in through the portal) are also pictured on a
+monitor (1920 × 1080), a laptop (1366 × 768) and a cellphone (390 × 844), each
+inside a drawn device frame, with the same numbered callouts re-measured on
+every screen size. A page longer than the screen is scrolled and captured
+again, so a device can have several screens.
+
+```bash
+cd docs/user-manual/capture/shots
+node devices.mjs [filter...]                          # raw-devices/<figure>/<device>-<n>.png
+node device-frames.mjs ../../images/device-versions   # framed, annotated pictures
+```
+
+```powershell
+& $py docs\user-manual\build_device_docx.py --template "<Appendix J .docx>" --out "<new .docx>"
+```
+
+The Word build takes its styles and page setup from the manuscript's own
+Appendix J file and its wording from `images/README.md`, so run `index.mjs`
+first if any callout text changed. Each picture is its own figure (1.01a,
+1.01b, 1.01c...), because one section's pictures run over several pages.
+
 ## Things that will catch you out
 
 * **Re-running `index.mjs` overwrites `images/README.md`.** Anything written

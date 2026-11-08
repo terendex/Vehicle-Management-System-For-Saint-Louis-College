@@ -146,6 +146,7 @@ installer/credentials.dat
 # the installer and launcher screens would need the installer walked again.
 docs/user-manual/capture/shots/node_modules/
 docs/user-manual/capture/shots/raw/0[1-4]-*
+docs/user-manual/capture/shots/raw-devices/
 docs/user-manual/capture/*.log
 docs/user-manual/capture/__pycache__/
 docs/user-manual/capture/figures-clean/

@@ -1,0 +1,59 @@
+{
+  "id": "01-getting-started--05-application-form",
+  "group": "01-getting-started",
+  "file": "05-application-form",
+  "devices": {
+    "monitor": {
+      "size": "1920 × 1080",
+      "label": "Monitor",
+      "pictures": [
+        {
+          "out": "01-getting-started/05-application-form--monitor-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "laptop": {
+      "size": "1366 × 768",
+      "label": "Laptop",
+      "pictures": [
+        {
+          "out": "01-getting-started/05-application-form--laptop-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "phone": {
+      "size": "390 × 844",
+      "label": "Cellphone",
+      "screens": 2,
+      "pictures": [
+        {
+          "out": "01-getting-started/05-application-form--phone-1.png",
+          "phones": 2,
+          "printWidth": 5.2,
+          "marks": [
+            1,
+            2,
+            4,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}

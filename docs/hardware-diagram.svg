@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f8a5b"/>
+    </marker>
+    <style>
+      .box   { stroke-width: 1.6; }
+      .blue  { fill: #e4f0fc; stroke: #2f6fbf; }
+      .orng  { fill: #fff4e6; stroke: #d0612a; }
+      .grey  { fill: #eef2f6; stroke: #4a5568; }
+      .green { fill: #ecfdf3; stroke: #2f8a5b; }
+      .grp   { fill: #f6f9fc; stroke: #4a5568; stroke-width: 1.6; }
+      .sub   { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .tag   { fill: #4a5568; }
+      .tagt  { fill: #ffffff; font-size: 17px; }
+      .subt  { fill: #334155; font-size: 13px; font-weight: 700; }
+      .h     { fill: #111827; font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .s     { fill: #1f2937; font-size: 12px; text-anchor: middle; }
+      .lan   { fill: none; stroke: #2f6fbf; stroke-width: 2; }
+      .net   { fill: none; stroke: #2f8a5b; stroke-width: 2; stroke-dasharray: 9 6; }
+      .usb   { fill: none; stroke: #7c3aed; stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+      .lbl   { fill: #111827; font-size: 12px; paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#ffffff"/>
+
+  <!-- ===================== Campus network ===================== -->
+  <rect class="tag" x="40" y="40" width="330" height="36" rx="5"/>
+  <text class="tagt" x="54" y="64">Campus Network (Saint Louis College)</text>
+  <rect class="grp" x="40" y="90" width="900" height="760" rx="4"/>
+
+  <!-- Gate site -->
+  <rect class="sub" x="70" y="140" width="400" height="430" rx="4"/>
+  <text class="subt" x="88" y="166">Gate Site (same setup at Gate 1 and Gate 4)</text>
+
+  <rect class="box blue" x="270" y="200" width="180" height="90" rx="4"/>
+  <text class="h" x="360" y="240">Entry IP Camera</text>
+  <text class="s" x="360" y="258">reads plates at the gate</text>
+
+  <rect class="box blue" x="90" y="440" width="150" height="90" rx="4"/>
+  <text class="h" x="165" y="480">USB Webcam</text>
+  <text class="s" x="165" y="498">QR pass scanning</text>
+
+  <rect class="box grey" x="270" y="440" width="180" height="90" rx="4"/>
+  <text class="h" x="360" y="480">Guard Workstation</text>
+  <text class="s" x="360" y="498">PC, kiosk browser</text>
+
+  <!-- Parking -->
+  <rect class="sub" x="70" y="600" width="400" height="220" rx="4"/>
+  <text class="subt" x="88" y="626">Parking Areas</text>
+
+  <rect class="box blue" x="270" y="665" width="180" height="90" rx="4"/>
+  <text class="h" x="360" y="705">Parking IP Camera</text>
+  <text class="s" x="360" y="723">counts free bays (PTZ)</text>
+
+  <!-- Network core + server -->
+  <rect class="box blue" x="520" y="420" width="150" height="90" rx="4"/>
+  <text class="h" x="595" y="460">Network Switch</text>
+  <text class="s" x="595" y="478">campus LAN / Wi-Fi</text>
+
+  <rect class="box grey" x="710" y="180" width="210" height="90" rx="4"/>
+  <text class="h" x="815" y="220">CDSO Admin Workstation</text>
+  <text class="s" x="815" y="238">office PC, any browser</text>
+
+  <rect class="box orng" x="710" y="380" width="210" height="170" rx="4"/>
+  <text class="h" x="815" y="416">Campus Application Server</text>
+  <text class="s" x="815" y="436">Windows 11 or Ubuntu 24.04 PC</text>
+  <text class="s" x="815" y="456">NVIDIA GPU (optional)</text>
+  <text class="s" x="815" y="482">plate reading (YOLO + OCR)</text>
+  <text class="s" x="815" y="500">parking occupancy</text>
+  <text class="s" x="815" y="518">serves guards on :8000 / :8443</text>
+
+  <rect class="box grey" x="710" y="620" width="210" height="90" rx="4"/>
+  <text class="h" x="815" y="660">Thermal Slip Printer</text>
+  <text class="s" x="815" y="678">58 mm, visitor and no plate slips</text>
+
+  <!-- Campus links -->
+  <polyline class="lan" points="450,245 595,245 595,420"/>
+  <text class="lbl" x="470" y="236">RTSP video</text>
+
+  <line class="lan" x1="450" y1="475" x2="520" y2="475"/>
+  <text class="lbl" x="458" y="466">web app</text>
+  <text class="lbl" x="458" y="497">live feed</text>
+
+  <polyline class="lan" points="450,710 595,710 595,510"/>
+  <text class="lbl" x="470" y="701">RTSP video</text>
+
+  <polyline class="lan" points="710,225 645,225 645,420"/>
+
+  <line class="lan" x1="670" y1="465" x2="710" y2="465"/>
+
+  <line class="usb" x1="240" y1="485" x2="270" y2="485"/>
+  <line class="usb" x1="815" y1="550" x2="815" y2="620"/>
+  <text class="lbl" x="826" y="590">USB</text>
+
+  <!-- ===================== Cloud services ===================== -->
+  <rect class="tag" x="990" y="40" width="168" height="36" rx="5"/>
+  <text class="tagt" x="1004" y="64">Cloud Services</text>
+  <rect class="grp" x="990" y="90" width="300" height="760" rx="4"/>
+
+  <rect class="box orng" x="1015" y="180" width="250" height="110" rx="4"/>
+  <text class="h" x="1140" y="220">Database</text>
+  <text class="s" x="1140" y="240">Neon PostgreSQL</text>
+  <text class="s" x="1140" y="258">one shared copy of all records</text>
+
+  <rect class="box orng" x="1015" y="380" width="250" height="110" rx="4"/>
+  <text class="h" x="1140" y="420">File Storage</text>
+  <text class="s" x="1140" y="440">Cloudflare R2</text>
+  <text class="s" x="1140" y="458">photos, receipts, parking images</text>
+
+  <rect class="box orng" x="1015" y="580" width="250" height="110" rx="4"/>
+  <text class="h" x="1140" y="620">Email Service</text>
+  <text class="s" x="1140" y="640">Gmail SMTP from campus</text>
+  <text class="s" x="1140" y="658">Brevo API from the cloud server</text>
+
+  <!-- ===================== Cloud app server ===================== -->
+  <rect class="tag" x="1320" y="40" width="200" height="36" rx="5"/>
+  <text class="tagt" x="1334" y="64">Cloud App Server</text>
+  <rect class="grp" x="1320" y="90" width="260" height="470" rx="4"/>
+
+  <rect class="box orng" x="1345" y="370" width="210" height="130" rx="4"/>
+  <text class="h" x="1450" y="406">Public Web Server</text>
+  <text class="s" x="1450" y="426">Railway, Singapore region</text>
+  <text class="s" x="1450" y="452">same app as the campus server</text>
+  <text class="s" x="1450" y="470">no camera access</text>
+
+  <rect class="box grey" x="1345" y="660" width="210" height="90" rx="4"/>
+  <text class="h" x="1450" y="700">Vehicle Owners and Staff</text>
+  <text class="s" x="1450" y="718">phone or laptop, off campus</text>
+
+  <!-- Internet links: campus server to the shared services -->
+  <polyline class="net" points="920,465 955,465"/>
+  <polyline class="net" points="955,235 955,635"/>
+  <line class="net" x1="955" y1="235" x2="1015" y2="235" marker-end="url(#arrG)"/>
+  <line class="net" x1="955" y1="435" x2="1015" y2="435" marker-end="url(#arrG)"/>
+  <line class="net" x1="955" y1="635" x2="1015" y2="635" marker-end="url(#arrG)"/>
+
+  <!-- Internet links: cloud server to the shared services -->
+  <line class="net" x1="1345" y1="435" x2="1305" y2="435"/>
+  <polyline class="net" points="1305,235 1305,635"/>
+  <line class="net" x1="1305" y1="235" x2="1265" y2="235" marker-end="url(#arrG)"/>
+  <line class="net" x1="1305" y1="435" x2="1265" y2="435" marker-end="url(#arrG)"/>
+  <line class="net" x1="1305" y1="635" x2="1265" y2="635" marker-end="url(#arrG)"/>
+
+  <!-- Owners to the public server -->
+  <line class="net" x1="1450" y1="660" x2="1450" y2="500" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+  <text class="lbl" x="1462" y="600">HTTPS</text>
+
+  <text class="lbl" x="1140" y="330" text-anchor="middle">both servers use the same data</text>
+  <text class="lbl" x="1140" y="535" text-anchor="middle">over the internet (TLS)</text>
+
+  <!-- ===================== Legend ===================== -->
+  <rect class="box" x="40" y="880" width="900" height="80" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="subt" x="64" y="925">Legend</text>
+  <line class="lan" x1="160" y1="920" x2="230" y2="920"/>
+  <text class="s" x="244" y="924" style="text-anchor:start">Wired LAN / Wi-Fi (campus network)</text>
+  <line class="net" x1="480" y1="920" x2="550" y2="920"/>
+  <text class="s" x="564" y="924" style="text-anchor:start">Internet (HTTPS / TLS)</text>
+  <line class="usb" x1="740" y1="920" x2="800" y2="920"/>
+  <text class="s" x="814" y="924" style="text-anchor:start">USB</text>
+</svg>

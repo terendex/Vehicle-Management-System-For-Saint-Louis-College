@@ -1,0 +1,69 @@
+{
+  "id": "04-vehicle-owner--02-portal-violations-parking",
+  "group": "04-vehicle-owner",
+  "file": "02-portal-violations-parking",
+  "devices": {
+    "monitor": {
+      "size": "1920 × 1080",
+      "label": "Monitor",
+      "pictures": [
+        {
+          "out": "04-vehicle-owner/02-portal-violations-parking--monitor-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "laptop": {
+      "size": "1366 × 768",
+      "label": "Laptop",
+      "pictures": [
+        {
+          "out": "04-vehicle-owner/02-portal-violations-parking--laptop-1.png",
+          "screen": 1,
+          "of": 2,
+          "marks": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "out": "04-vehicle-owner/02-portal-violations-parking--laptop-2.png",
+          "screen": 2,
+          "of": 2,
+          "marks": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "phone": {
+      "size": "390 × 844",
+      "label": "Cellphone",
+      "screens": 2,
+      "pictures": [
+        {
+          "out": "04-vehicle-owner/02-portal-violations-parking--phone-1.png",
+          "phones": 2,
+          "printWidth": 5.2,
+          "marks": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

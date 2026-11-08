@@ -1,0 +1,59 @@
+{
+  "id": "04-vehicle-owner--03-security-two-factor",
+  "group": "04-vehicle-owner",
+  "file": "03-security-two-factor",
+  "devices": {
+    "monitor": {
+      "size": "1920 × 1080",
+      "label": "Monitor",
+      "pictures": [
+        {
+          "out": "04-vehicle-owner/03-security-two-factor--monitor-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "laptop": {
+      "size": "1366 × 768",
+      "label": "Laptop",
+      "pictures": [
+        {
+          "out": "04-vehicle-owner/03-security-two-factor--laptop-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "phone": {
+      "size": "390 × 844",
+      "label": "Cellphone",
+      "screens": 1,
+      "pictures": [
+        {
+          "out": "04-vehicle-owner/03-security-two-factor--phone-1.png",
+          "phones": 1,
+          "printWidth": 2.6,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "01-getting-started--01-login-page",
+  "group": "01-getting-started",
+  "file": "01-login-page",
+  "devices": {
+    "monitor": {
+      "size": "1920 × 1080",
+      "label": "Monitor",
+      "pictures": [
+        {
+          "out": "01-getting-started/01-login-page--monitor-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    "laptop": {
+      "size": "1366 × 768",
+      "label": "Laptop",
+      "pictures": [
+        {
+          "out": "01-getting-started/01-login-page--laptop-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    "phone": {
+      "size": "390 × 844",
+      "label": "Cellphone",
+      "screens": 1,
+      "pictures": [
+        {
+          "out": "01-getting-started/01-login-page--phone-1.png",
+          "phones": 1,
+          "printWidth": 2.6,
+          "marks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    }
+  }
+}

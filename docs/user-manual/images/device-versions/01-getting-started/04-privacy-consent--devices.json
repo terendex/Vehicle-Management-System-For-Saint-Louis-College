@@ -1,0 +1,59 @@
+{
+  "id": "01-getting-started--04-privacy-consent",
+  "group": "01-getting-started",
+  "file": "04-privacy-consent",
+  "devices": {
+    "monitor": {
+      "size": "1920 × 1080",
+      "label": "Monitor",
+      "pictures": [
+        {
+          "out": "01-getting-started/04-privacy-consent--monitor-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "laptop": {
+      "size": "1366 × 768",
+      "label": "Laptop",
+      "pictures": [
+        {
+          "out": "01-getting-started/04-privacy-consent--laptop-1.png",
+          "screen": 1,
+          "of": 1,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "phone": {
+      "size": "390 × 844",
+      "label": "Cellphone",
+      "screens": 1,
+      "pictures": [
+        {
+          "out": "01-getting-started/04-privacy-consent--phone-1.png",
+          "phones": 1,
+          "printWidth": 2.6,
+          "marks": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}
