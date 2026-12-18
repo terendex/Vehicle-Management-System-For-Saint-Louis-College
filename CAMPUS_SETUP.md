@@ -124,6 +124,17 @@ that lives at a gate, and it comes up scanning after a power cut with nobody
 touching it. It fires when daphne actually has the socket, not a second earlier,
 so the guard never lands on a connection-refused page.
 
+**Open this window when the computer starts** puts the launcher in the Windows
+Startup folder. It is the same thing as the installer's *Open the launcher when
+this computer starts* option, and the box shows that one too, so it is ticked on
+a machine installed with it. Ticking it adds a shortcut for the signed in
+account only, which needs no administrator. Unticking the installer's entry does
+need one: it opens for every account, so Windows asks for approval, and if that
+is declined the box stays ticked. A startup turned off in Task Manager's Startup
+tab shows as unticked, and ticking the box turns it back on. Startup means sign
+in: for a gate PC to come back by itself after a power cut, Windows also has to
+sign in automatically. Uninstalling removes the shortcut from every account.
+
 Kiosk needs **Chrome or Edge**; with neither installed the page opens in the
 default browser and the log says so rather than pretending. Two details that
 matter and are easy to get wrong:
@@ -191,7 +202,9 @@ otherwise not take effect until someone happened to restart it.
 
 Port, branch, kiosk and poll interval live in
 `%LOCALAPPDATA%\SLC-VMS\launcher.json`, outside the checkout, so a pull or a
-reinstall never resets them.
+reinstall never resets them. Opening at startup is not in that file: the Startup
+folder itself is the record, so the installer, Task Manager and the launcher
+always agree.
 
 ### Visitor slip printer
 

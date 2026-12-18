@@ -611,7 +611,15 @@ $xaml = @'
                 <TextBox x:Name="TxtPort" Style="{StaticResource Field}" FontFamily="Consolas" Margin="0,5,0,0"/>
               </StackPanel>
             </Grid>
-            <CheckBox x:Name="ChkAuto" Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,12,0,0"
+            <!-- Not stored in launcher.json. The Startup folder is the record:
+                 the installer's own "open when this computer starts" option
+                 writes there too, and so does Task Manager's Startup tab, so
+                 this box is read back from the folder rather than remembered.
+                 See Get-StartupState. -->
+            <CheckBox x:Name="ChkStartup" Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,12,0,0"
+                      Content=" Open this window when the computer starts"
+                      ToolTip="Windows opens it when someone signs in. A gate PC that should come back by itself after a power cut also needs Windows to sign in automatically."/>
+            <CheckBox x:Name="ChkAuto" Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,9,0,0"
                       Content=" Start the server when this window opens"/>
             <CheckBox x:Name="ChkKiosk" Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,9,0,0"
                       Content=" Open pages in kiosk mode (full screen, no address bar)"/>
@@ -799,7 +807,7 @@ $ui = @{}
 foreach ($n in @('TitleBar','Logo','LogoFallback','CdsoLogo','CdsoFallback','BtnMin','BtnClose','Dot','StateText','OriginText','SubText',
                  'PillDb','PillDbDot','PillCam','PillCamDot','PillRt','PillRtDot','BtnStart','BtnGuard','BtnAdmin',
                  'BtnCopy','UpdateHead','UpdateSub','BtnUpdate','BtnCheck','LastCheckText','BranchText','TxtPort',
-                 'ChkAuto','ChkKiosk','CmbOpen','BtnSave','BtnSecrets','LogList','BtnClear','BtnLogFolder','RepoText',
+                 'ChkStartup','ChkAuto','ChkKiosk','CmbOpen','BtnSave','BtnSecrets','LogList','BtnClear','BtnLogFolder','RepoText',
                  'CommitText','SecretsOverlay','SecretsPanel','BtnSecretsSave','BtnSecretsCancel')) {
     $ui[$n] = $win.FindName($n)
 }
@@ -1732,6 +1740,156 @@ function Save-Toggles {
     Save-CampusLauncherConfig $cfg
 }
 
+# ---------------------------------------------------------------------------
+#  Open this window when the computer starts
+# ---------------------------------------------------------------------------
+# Two Startup folders can hold the entry, and they are not equally reachable:
+#
+#   Common  All Users. Where the installer's "open when this computer starts"
+#           option puts it, because IT installs and guards sign in under their
+#           own accounts. Writing or deleting here needs administrator rights.
+#   User    This account only. Writable by anyone, so it is where this box
+#           turns startup ON.
+#
+# Same file name in both, so Task Manager lists one app by the system's name.
+# If both ever exist, the second launch only focuses the first window (see the
+# single instance mutex at the top), so the overlap is harmless.
+$StartupLinkName = 'Smart Parking and Vehicle Verification System.lnk'
+
+function Get-StartupPaths {
+    [pscustomobject]@{
+        User   = Join-Path ([Environment]::GetFolderPath('Startup'))       $StartupLinkName
+        Common = Join-Path ([Environment]::GetFolderPath('CommonStartup')) $StartupLinkName
+    }
+}
+
+# Task Manager's Startup tab does not delete a shortcut it disables. It records
+# the choice here, keyed by file name, and Windows skips the shortcut at sign
+# in. Bit 0 of the first byte set means disabled (02 enabled, 03 disabled). A
+# box that read only the folder would claim a startup that never happens.
+function Test-StartupEnabled {
+    param([string]$Hive, [string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) { return $false }
+    try {
+        $key = Get-Item -LiteralPath "${Hive}\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder" -ErrorAction Stop
+        $v = $key.GetValue((Split-Path -Leaf $Path))
+        if ($v -is [byte[]] -and $v.Length -gt 0) { return -not ($v[0] -band 1) }
+    } catch { }
+    return $true   # no record means Task Manager was never asked: enabled
+}
+
+function Get-StartupState {
+    $p = Get-StartupPaths
+    $s = [pscustomobject]@{
+        User   = Test-StartupEnabled 'HKCU:' $p.User
+        Common = Test-StartupEnabled 'HKLM:' $p.Common
+        Paths  = $p
+    }
+    $s | Add-Member -NotePropertyName On -NotePropertyValue ($s.User -or $s.Common)
+    return $s
+}
+
+function Update-StartupBox {
+    $ui.ChkStartup.IsChecked = (Get-StartupState).On
+}
+
+function Enable-Startup {
+    $p = Get-StartupPaths
+
+    # A shortcut Task Manager disabled is still on disk. Deleting its record is
+    # what re-enables it; rewriting the .lnk alone would leave it skipped.
+    try {
+        Remove-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder' `
+                            -Name $StartupLinkName -ErrorAction Stop
+    } catch { }
+
+    $sh  = New-Object -ComObject WScript.Shell
+    $lnk = $sh.CreateShortcut($p.User)
+
+    # Installed: the same entry point as the Start Menu shortcut, the .vbs that
+    # lives OUTSIDE the checkout, so the update path is the same one every other
+    # shortcut takes. //B is the one difference, and it matters only after an
+    # uninstall: an uninstaller older than this box does not know this file
+    # exists, and plain wscript would then greet every sign in with "Can not
+    # find script file". //B makes a missing script exit silently instead.
+    $vbs = Join-Path (Split-Path -Parent $repo) 'launcher\start-campus.vbs'
+    if (Test-Path -LiteralPath $vbs) {
+        $dir = Split-Path -Parent $vbs
+        $lnk.TargetPath       = Join-Path $env:SystemRoot 'System32\wscript.exe'
+        $lnk.Arguments        = "//B `"$vbs`""
+        $lnk.WorkingDirectory = $dir
+        $ico = Join-Path $dir 'slc-vms.ico'
+    } else {
+        # A plain checkout with no installer around it (a developer machine, or
+        # a box set up by hand). No .vbs to borrow, so PowerShell directly;
+        # minimised keeps the console flash to a taskbar blink.
+        $lnk.TargetPath       = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        $lnk.Arguments        = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $repo 'scripts\campus-launcher.ps1')`""
+        $lnk.WorkingDirectory = $repo
+        $lnk.WindowStyle      = 7
+        $ico = Join-Path $repo 'installer\assets\slc-vms.ico'
+    }
+    if (Test-Path -LiteralPath $ico) { $lnk.IconLocation = "$ico,0" }
+    $lnk.Description = 'Open the campus launcher when this account signs in'
+    $lnk.Save()
+}
+
+function Disable-Startup {
+    $s = Get-StartupState
+
+    if (Test-Path -LiteralPath $s.Paths.User) {
+        Remove-Item -LiteralPath $s.Paths.User -Force
+        try {
+            Remove-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder' `
+                                -Name $StartupLinkName -ErrorAction Stop
+        } catch { }
+    }
+    if (-not $s.Common) { return }
+
+    # The installer's All Users entry. Only an administrator can delete it, so
+    # this asks Windows for approval. Encoded, so a path with spaces or an
+    # apostrophe needs no quoting at all. Declining the prompt THROWS rather
+    # than returning; the caller reads the folder back afterwards either way,
+    # so the box never shows a change that did not happen.
+    $cmd = "Remove-Item -LiteralPath '$($s.Paths.Common -replace "'", "''")' -Force"
+    $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+    Start-Process powershell.exe -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList @(
+        '-NoProfile', '-WindowStyle', 'Hidden', '-EncodedCommand', $enc
+    )
+}
+
+$ui.ChkStartup.Add_Click({
+    $want      = [bool]$ui.ChkStartup.IsChecked
+    $wasCommon = (Get-StartupState).Common
+    $failure   = $null
+    try {
+        if ($want) { Enable-Startup } else { Disable-Startup }
+    } catch {
+        $failure = $_.Exception.Message
+    }
+
+    # The folder decides what the box shows, not the click. Whatever happened
+    # above (a declined prompt, a locked file) the box ends up telling the truth.
+    $now = Get-StartupState
+    $ui.ChkStartup.IsChecked = $now.On
+    if ($now.On -eq $want) {
+        Write-Log $(if ($want) { 'Will open this window when the computer starts and someone signs in to Windows.' }
+                    elseif ($wasCommon) { 'Will no longer open this window when the computer starts, for any account on this PC.' }
+                    else { 'Will no longer open this window when the computer starts.' }) 'ok'
+    } elseif (-not $want -and $now.Common) {
+        Write-Log ('Still opens when the computer starts. That was set for every account during installation, ' +
+                   'and turning it off needs an administrator to approve the Windows prompt.') 'warn'
+    } else {
+        if (-not $failure) { $failure = 'The Startup folder did not change.' }
+        Write-Log "Could not change the startup setting. $failure" 'warn'
+    }
+})
+
+# Task Manager's Startup tab can change the same thing while this window is
+# open. Re-reading on focus is two file checks and two registry reads, so the
+# box is never stale for longer than it takes to click back here.
+$win.Add_Activated({ if ($Booted) { Update-StartupBox } })
+
 $ui.ChkKiosk.Add_Click({
     Save-Toggles
     Write-Log $(if ($cfg.Kiosk) {
@@ -1900,6 +2058,7 @@ $ui.TxtPort.Text    = $cfg.Port
 # BranchText is the read-only chip on the UPDATES card - the only place the
 # branch is shown now that it cannot be edited.
 $ui.BranchText.Text = $cfg.Branch
+Update-StartupBox
 $ui.ChkAuto.IsChecked  = [bool]$cfg.AutoStart
 $ui.ChkKiosk.IsChecked = [bool]$cfg.Kiosk
 $ui.CmbOpen.SelectedIndex = switch ("$($cfg.OpenOnStart)") { 'guard' { 1 } 'admin' { 2 } default { 0 } }

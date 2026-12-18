@@ -652,6 +652,33 @@ begin
        '', SW_HIDE, ewWaitUntilTerminated, Rc);
 end;
 
+// The launcher's "Open this window when the computer starts" box writes a
+// shortcut into the Startup folder of whichever account ticked it: a per-user
+// folder this elevated uninstaller never otherwise looks in, so [Icons] cannot
+// clean it up. Left behind it points at a .vbs that no longer exists. It runs
+// wscript //B, so it would fail silently rather than with a dialog at every
+// sign in, but a dead entry in every guard's Task Manager is still litter.
+// Sweeps every profile Windows has on record; same file name as the All Users
+// shortcut above, which nothing else on the machine would use.
+procedure RemoveUserStartupShortcuts();
+var
+  Sids: TArrayOfString;
+  I: Integer;
+  Profile, Lnk: String;
+begin
+  if not RegGetSubkeyNames(HKLM, 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList', Sids) then
+    Exit;
+  for I := 0 to GetArrayLength(Sids) - 1 do
+    if RegQueryStringValue(HKLM, 'SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\' + Sids[I],
+                           'ProfileImagePath', Profile) then
+    begin
+      StringChangeEx(Profile, '%SystemDrive%', ExpandConstant('{sd}'), True);
+      Lnk := Profile + '\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\{#AppName}.lnk';
+      if FileExists(Lnk) then
+        DeleteFile(Lnk);
+    end;
+end;
+
 function InitializeUninstall(): Boolean;
 begin
   Result := True;
@@ -677,6 +704,7 @@ begin
        '', SW_HIDE, ewWaitUntilTerminated, Rc);
 
   RemoveFromPath(ExpandConstant('{app}\launcher'));
+  RemoveUserStartupShortcuts();
 
   if not (DirExists(AppDir) or DirExists(DataDir)) then
     Exit;
